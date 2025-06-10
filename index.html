@@ -12,29 +12,152 @@
 
     <style>
         .glitter-container {
-             margin: 58px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+
+            margin: 58px auto;
+            width: 80vw;
+            height: 80vh;
+            border-radius: 8px;
              
-            display: inline-block;
             padding: 20px;
             background: url('/src/glitter-border.gif') repeat;
             background-size: auto;
         }
 
         #jogo {
-           
-            width: 80vw;
-            height: 683px;
-
-            background: #b13434;
+            position: relative;
+            background: url('/src/BG1.png');
+            background-position: center;
+            background-size: cover;
+            width: 100%;
+            height: 100%;
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
         }
 
-        
+        #jogo button {
+            width: 30%;
+            height: 54px;
+            border-radius: 35px;
+            border: 2px solid #AD51F4;
+            font-size: 24px;
+            color: white;
+
+            background: linear-gradient(90deg, #D2A7F4 11%, rgba(209, 136, 238, 0.93) 98%);
+        }
+
+        #jogo button:first-of-type{
+            margin: 105px 0 0 0 ;
+        }
+
+        #jogo > img{
+            position: absolute;
+            top:108px;
+            width: 4.4rem;
+
+        }
+
+        #jogo > img:first-of-type {
+            left: 90px;
+
+        }
+        #jogo > img:last-of-type {
+            right: 90px;
+            top:92px;
+            width: 4rem;
+
+        }
+
+        #texto-jogo {
+            width: 92%;
+            height: 28%;
+            padding: 0.4rem 1rem;
+            background-color: #FAF3FF;
+            border: 10px ridge #E3C0FE;
+            border-radius: 4px;
+
+            position: absolute;
+            bottom: 30px;
+        }
+
+        #texto-jogo p {
+            width: 100%;
+            text-align: justify;
+        }
+
+        #texto-jogo p:last-of-type
+        {
+            text-align: center;
+
+        }
+
+        #texto-jogo img {
+            float: right;
+        }
+
+        #resultado {
+            width: 80vw;
+        }
+
+        #resultado p, #resultado h2 {
+            color: var(--result-text1);
+        }
+           
+        h2 {
+            font-size: var(--tamanho-titulo);
             
+            margin-bottom: 22px;
+        }
+
+        #resultado p {
+            font-size: 1.2rem;
+        }
+
+        #table-img {
+            margin: 55px 0;
+            display: flex;
+            flex-direction: row;
+            gap: 29px;
+        }
+
+        table {
+            width: 60%;
+            background: #FBFBFB;
+            border-collapse: collapse;
+            border: 1px solid #DBAEFE;
+
+        }
+
+        th, td {
+            border: 1px solid black;
+            height: fit-content;
+            width: fit-content;
+        }
+
+        th {
+            padding: 13px 0;
+        }
+        .esq-td {
+            padding: 0 30px;
+            text-align: center;
+        }
+
+
+        #table-img img {
+            width: 40%;
+            border: 6px solid #C06EFF;
+            border-radius: 8px;
+        }
+
     </style>
 </head>
 <body>
     <header>
-        <section> <h1>Ethos</h1> </section>
+        <section> <h1 class="texto-branco">Ethos</h1> </section>
         <nav>
             <ul>
                 <li><a href="/index.html">Jogo</a></li>
@@ -50,21 +173,26 @@
     <section class="glitter-container">
         <section id="jogo">
 
+            <img src="/src/personagens/padrao-perso.png" alt="mulher"/>
+            <img src="/src/personagens/encapuzado.png" alt="Uma pessoa misteriosa"/>
         
-            <!--<button></button>-->
-
+            <button class="texto-branco">Sim</button>
+            <button class="texto-branco">Nao</button>
+            
             <section id="texto-jogo">
-                <p></p>
-                <button></button>
+                <p>Um homem encapuzado deixa cair um objeto valioso no chão. Pelo seu brilho e detalhes, parece valer uma fortuna, algo que mudaria a vida de qualquer um.</p>
+                <p>Você irá devolver?</p>
+                <img src="/src/Arrow 1.svg" alt="seta">
             </section>
+           
         </section>
     </section>
 
     <section id="resultado">
         <h2>Resultado do Jogo: </h2>
-        <p></p>
+        <p>Parabéns!! Suas escolhas demonstram um alto nível de empatia, honestidade e integridade. Você agiu com compaixão mesmo diante de obstáculos, colocando os outros antes de si.</p>
 
-            <section>
+            <section id="table-img">
                 <table>
                     <thead>
                         <tr>
@@ -74,7 +202,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Escolhas Feitas</td>
+                            <td class="esq-td">Escolhas Feitas</td>
                             <td>
                                 <ul>
                                     <li>Ajudou a senhora mesmo com pressa.</li>
@@ -83,7 +211,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td>Comportamento</td>
+                            <td class="esq-td">Comportamento</td>
                             <td>
                                 <ul>
                                     <li>Prioriza o outro</li>
@@ -93,7 +221,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td>Traços percebidos</td>
+                            <td class="esq-td">Traços percebidos</td>
                             <td>
                                 <ul>
                                     <li>Empatia</li>
@@ -104,7 +232,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td>Interpretação final</td>
+                            <td class="esq-td">Interpretação final</td>
                             <td>Você demonstra Integride mesmo 
                                 diante de desafios. Suas ações 
                                 refletem caráter e compaixão.
@@ -113,7 +241,7 @@
                     </tbody>
                 </table>
 
-                <img alt="Gif de um Bebê anjo"/>
+                <img src="/src/res1.gif" alt="Gif de um Bebê anjo"/>
             </section>
     </section>
 

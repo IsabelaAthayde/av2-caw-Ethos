@@ -20,6 +20,15 @@
     text-decoration: none;
 }
 
+body {
+        background-color: var(--pages-bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+
 header section {
     background-color: var(--header-bg);
     display: flex;
@@ -27,20 +36,25 @@ header section {
     padding: 10px 0;
 }
 
+.texto-branco {
+    color: white;
+    text-shadow:
+    -1px -1px 0 #AD51F4,
+     1px -1px 0 #AD51F4,
+    -1px  1px 0 #AD51F4,
+     1px  1px 0 #AD51F4;
+}
+
 h1 {
     margin: 0 3rem;
     height: fit-content;
     width: fit-content;
-    color: white;
     font-size: 4.6rem;
     font-family: "Italianno", cursive;
     font-weight: lighter;
-    text-shadow:
-    -1px -1px 0 #AC82CD,
-     1px -1px 0 #AC82CD,
-    -1px  1px 0 #AC82CD,
-     1px  1px 0 #AC82CD;
+    
 }
+
 
 nav {
     background-color: var(--nav);
@@ -56,7 +70,7 @@ nav {
     align-items: center;
 }
 
-ul {
+nav ul {
     display: flex;
     flex-direction: row;
 }
@@ -76,4 +90,3 @@ nav li {
     width: 100%;
     
 }
-
