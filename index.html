@@ -11,11 +11,15 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
         #jogo {
             position: relative;
-            background: url('/src/BG1.png');
+            background: url('/src/jogo-bg/BG1.png');
             background-position: center;
             background-size: cover;
             width: 100%;
@@ -61,7 +65,8 @@
 
         #texto-jogo {
             width: 92%;
-            height: 28%;
+            height: fit-content;
+            min-height: 120px;
             padding: 0.4rem 1rem;
             background-color: #FAF3FF;
             border: 10px ridge #E3C0FE;
@@ -69,6 +74,9 @@
 
             position: absolute;
             bottom: 30px;
+
+            align-content: center;
+
         }
 
         #texto-jogo p {
@@ -180,7 +188,7 @@
                 <li><a href="/custom.html">Personalize seu personagem</a></li>
             </ul>
             
-            <img src="/src/Vector.svg" alt="audio on icon">
+            <img src="/src/icon/Vector.svg" alt="audio on icon">
             
         </nav>
         <img id="bordado" src="/src/bordado.svg" alt="bordado roxo"/>
@@ -189,7 +197,7 @@
     <section class="glitter-container">
         <section id="jogo">
 
-            <img src="/src/personagens/padrao-perso.png" alt="mulher"/>
+            <img src="/src/personagens/look1.png" alt="mulher"/>
             <img src="/src/personagens/encapuzado.png" alt="Uma pessoa misteriosa"/>
         
             <button class="texto-branco">Sim</button>
@@ -198,7 +206,7 @@
             <section id="texto-jogo">
                 <p>Um homem encapuzado deixa cair um objeto valioso no chão. Pelo seu brilho e detalhes, parece valer uma fortuna, algo que mudaria a vida de qualquer um.</p>
                 <p>Você irá devolver?</p>
-                <img src="/src/Arrow 1.svg" alt="seta">
+                <img src="/src/icon/Arrow.svg" alt="seta">
             </section>
            
         </section>
@@ -258,7 +266,7 @@
                         </tbody>
                     </table>
                 </section>
-                <img src="/src/res1.gif" alt="Gif de um Bebê anjo"/>
+                <img src="/src/resultados/res1.gif" alt="Gif de um Bebê anjo"/>
             </section>
     </section>
 
@@ -269,15 +277,16 @@
                 <li><a href="/custom.html">Personalize seu personagem</a></li>
             </ul>
 
-            <p style="text-align: center; margin-bottom: 60px;">- Simulação Ética -<br>Jogo interativo sobre<br>ética e escolhas</p>
+            <p>- Simulação Ética -<br>Jogo interativo sobre<br>ética e escolhas</p>
             
             
-                <p>Contate nos:<br>
-                <a><img src="/src/Mail.svg" style="width: 24px;"/> E-mail</a>
-            </p>
+                <p>
+                    Contate nos:<br>
+                    <a><img src="/src/icon/Mail.svg" style="width: 24px;"/> E-mail</a>
+                </p>
         </section>
 
-        <p class="direitosEthos">© 2025 Ethos - todos os direitos reservados</p>
+        <p>© 2025 Ethos - todos os direitos reservados</p>
     </footer>
 </body>
 </html>

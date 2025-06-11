@@ -9,77 +9,215 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        
+        #bordado {
+            position: absolute;
+            z-index: 10;
+        }
+
+        main {
+            display: flex;
+        }
+        aside {
+            position: relative;
+            z-index: 1;
+
+            width: 28%;
+            min-width: 220px;
+            background-color: white;
+            padding-top: 130px;
+            padding-right: 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        aside::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+
+            width: 18px;
+            height: 100%;
+
+            background: url('/src/glitter-border.gif') repeat;
+            background-size: auto;
+            z-index: 2;
+        }
+
+        aside section:first-of-type, .look-salvo {
+            width: 70%;
+            min-width: 143px;
+            height: 284px;
+            margin: 30px auto;
+            border: 1.4px solid var(--result-text2);
+            border-radius: 2px;
+
+        }
+
+        aside button {
+            padding: 10px;
+            background: none;
+            border: 1px solid var(--result-text2);
+            margin: 30px auto;
+
+        }
+        aside button img {
+            width: 1.4rem;
+            height: 1.4rem;
+            display: block;
+        }
+
+        #looks {
+            width:  100%;
+            max-height: 488px;
+            overflow-y: scroll;
+            padding-bottom: 30px;
+        }
+
+        main > section {
+            width: 85%;
+            padding: 130px 50px 70px 50px;
+        }
+
+        #skins-prontas {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 30px;
+            gap: 20px;
+            overflow-x: scroll;
+        }
+        
+        #skins-prontas > section {
+            min-width: 100px;
+            max-width: 199px;
+            margin-left: 0;
+            text-align: center;
+            align-content: center;
+        }
+
+        #skins-prontas img {
+            height: 199px;
+        }
+
+        #personalizacao {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .silhueta {
+            margin: 40px;
+            border: 2px solid var(--result-text2);
+            border-radius: 8px;
+        }
+        P, h2 {
+            font-size: 1.4rem;
+        }
+        h3 {
+            padding: 10px 20px;
+            background: url('/src/glitter-border.gif') repeat;
+            background-size: auto;
+            border-bottom: 2px solid var(--result-text2);
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+            
+        }
+
+        .silhuetas-img {
+            width: fit-content;
+            text-wrap: nowrap;
+            padding: 15px;
+        }
+        .silhuetas-img img {
+            width: 60px;
+            height: 60px;
+        }
+        
+    </style>
 </head>
 <body>
     <header>
-        <section> <h1>Ethos</h1> </section>
+        <section> <h1 class="texto-branco">Ethos</h1> </section>
         <nav>
             <ul>
                 <li><a href="/index.html">Jogo</a></li>
                 <li><a href="/custom.html">Personalize seu personagem</a></li>
             </ul>
-            <audio>
-                <img src="" alt="">
-            </audio>
+            
+            <img src="/src/icon/Vector.svg" alt="audio on icon">
+            
         </nav>
-        <img src="" alt="bordado roxo"/>
+        <img id="bordado" src="/src/bordado.svg" alt="bordado roxo"/>
     </header>
 
     <!--barra branca lateral de looks-->
-    <aside>
-        <p>Personagem</p>
-        <section></section>
+    <main>
+        <aside>
+            <p>Personagem</p>
+            <section></section>
 
-        <p>Look salvos</p>
-        <button></button>
+            
+                <p>Look salvos</p>
+                <button><img src="/src/icon/plus.svg"></button>
 
-        <section id="looks">
-            <!--<section></section>-->
-        </section>
-    </aside>
-    
-    <section id="skins-prontas">
-        <h2>Skin Padrão</h2>
-
-        <!--<section><img src="" alt=""></section>-->
-
-    </section>
-
-    <section id="Personalizacao">
-        <h2>Personalize seu personagem</h2>
-
-        <section id="Silhueta 1">
-            <h3>Silhueta 1</h3>
-            <p class="silhuetas-img">
-                <img>
-                <img>
-                <img>
-                <img>
-            </p>
-        </section>
-
-        <section id="Silhueta 2">
-            <h3>Silhueta 2</h3>
-            <p class="silhuetas-img">
-                <img>
-                <img>
-                <img>
-                <img>
-            </p>
-        </section>
-    </section>
-
-    <footer>
-        <ul>
-            <li><a href="/index.html">Jogo</a></li>
-            <li><a href="/custom.html">Personalize seu personagem</a></li>
-        </ul>
-
-        <p>- Simulação Ética - Jogo interativo sobre ética e escolhas</p>
+            <section id="looks">
+                <section class="look-salvo"></section>
+                <section class="look-salvo"></section>
+                <section class="look-salvo"></section>
+            </section>
+        </aside>
         
         <section>
-            <p>Contate nos:</p>
-            <a><img/> E-mail</a>
+            <h2>Skin Padrão</h2>
+            <section id="skins-prontas">
+                <section class="look-salvo"><img src="/src/personagens/look1.png" alt="pessoa"></section>
+                <section class="look-salvo"><img src="/src/personagens/look2.png" alt="pessoa"></section>
+                <section class="look-salvo"><img src="/src/personagens/look3.png" alt="pessoa"></section>
+                <section class="look-salvo"><img src="/src/personagens/look4.png" alt="pessoa"></section>
+            </section>
+
+            <h2>Personalize seu personagem</h2>
+            <section id="personalizacao">
+
+                <section class="silhueta">
+                    <h3 class="text-bgGlitter">Silhueta 1</h3>
+                    <section class="silhuetas-img">
+                        <img src="/src/items-s1/body/b1.svg">
+                        <img src="/src/items-s1/body/b2.svg">
+                        <img src="/src/items-s1/body/b3.svg">
+                        <img src="/src/items-s1/body/b4.svg">
+                    </section>
+                </section>
+
+                <section class="silhueta">
+                    <h3 class="text-bgGlitter">Silhueta 2</h3>
+                    <section class="silhuetas-img">
+                        <img src="/src/items-s2/body/b1.svg">
+                        <img src="/src/items-s2/body/b2.svg">
+                        <img src="/src/items-s2/body/b3.svg">
+                        <img src="/src/items-s2/body/b4.svg">
+                    </section>
+                </section>
+            </section>
+        </section>
+
+    </main>
+    <footer>
+        <section>
+            <ul>
+                <li><a href="/index.html">Jogo</a></li>
+                <li><a href="/custom.html">Personalize seu personagem</a></li>
+            </ul>
+
+            <p>- Simulação Ética -<br>Jogo interativo sobre<br>ética e escolhas</p>
+            
+            
+                <p>
+                    Contate nos:<br>
+                    <a><img src="/src/icon/Mail.svg" style="width: 24px;"/> E-mail</a>
+                </p>
         </section>
 
         <p>© 2025 Ethos - todos os direitos reservados</p>
