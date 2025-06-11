@@ -11,20 +11,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .glitter-container {
-            display: flex;
-            justify-content: center;
-            align-items: center; 
-
-            margin: 58px auto;
-            width: 80vw;
-            height: 80vh;
-            border-radius: 8px;
-             
-            padding: 20px;
-            background: url('/src/glitter-border.gif') repeat;
-            background-size: auto;
-        }
+        
 
         #jogo {
             position: relative;
@@ -100,11 +87,13 @@
         }
 
         #resultado {
-            width: 80vw;
+            width: 82vw;
         }
 
         #resultado p, #resultado h2 {
             color: var(--result-text1);
+            font-weight: 700;
+            letter-spacing: 3px;
         }
            
         h2 {
@@ -114,7 +103,10 @@
         }
 
         #resultado p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+            width: 60%;
+            text-align: justify;
+            line-height: 30px;
         }
 
         #table-img {
@@ -125,11 +117,20 @@
         }
 
         table {
-            width: 60%;
+            width: 100%;
+
+            height: 100%;
             background: #FBFBFB;
             border-collapse: collapse;
             border: 1px solid #DBAEFE;
+        }
 
+        #tb-glitter {
+            width: 60%;
+
+            height: auto;
+            margin: 0;
+            padding: 10px;
         }
 
         th, td {
@@ -140,18 +141,33 @@
 
         th {
             padding: 13px 0;
+            background: url("/src/glitter-border.gif") repeat padding-box center;
         }
+
         .esq-td {
             padding: 0 30px;
             text-align: center;
         }
 
+        td:not(.esq-td){
+            padding: 5px 0; 
+            max-height: 90px;
+            height: 85px;
 
+        }
+
+        table ul, table tr:last-child td:last-child {
+            padding: 0 10px;
+            list-style-position: inside;
+        }
+        
         #table-img img {
             width: 40%;
             border: 6px solid #C06EFF;
             border-radius: 8px;
         }
+
+        
 
     </style>
 </head>
@@ -192,73 +208,76 @@
         <h2>Resultado do Jogo: </h2>
         <p>Parabéns!! Suas escolhas demonstram um alto nível de empatia, honestidade e integridade. Você agiu com compaixão mesmo diante de obstáculos, colocando os outros antes de si.</p>
 
-            <section id="table-img">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Aspectos</th>
-                            <th>Descrição</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="esq-td">Escolhas Feitas</td>
-                            <td>
-                                <ul>
-                                    <li>Ajudou a senhora mesmo com pressa.</li>
-                                    <li>Devolveu o objeto ao dono sem hesitar.</li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="esq-td">Comportamento</td>
-                            <td>
-                                <ul>
-                                    <li>Prioriza o outro</li>
-                                    <li>Valoriza a justiça e o diálogo</li>
-                                    <li>Assume responsabilidade</li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="esq-td">Traços percebidos</td>
-                            <td>
-                                <ul>
-                                    <li>Empatia</li>
-                                    <li>Honestidade</li>
-                                    <li>Altruísmo</li>
-                                    <li>Senso Ético Elevado</li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="esq-td">Interpretação final</td>
-                            <td>Você demonstra Integride mesmo 
-                                diante de desafios. Suas ações 
-                                refletem caráter e compaixão.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
+            <section id="table-img" >
+                <section id="tb-glitter" class="glitter-container">
+                    <table >
+                        <thead>
+                            <tr >
+                                <th><span class="text-bgGlitter">Aspectos</span></th>
+                                <th><span class="text-bgGlitter">Descrição</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="esq-td">Escolhas Feitas</td>
+                                <td>
+                                    <ul>
+                                        <li>Ajudou a senhora mesmo com pressa.</li>
+                                        <li>Devolveu o objeto ao dono sem hesitar.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="esq-td">Comportamento</td>
+                                <td>
+                                    <ul>
+                                        <li>Prioriza o outro</li>
+                                        <li>Valoriza a justiça e o diálogo</li>
+                                        <li>Assume responsabilidade</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="esq-td">Traços percebidos</td>
+                                <td>
+                                    <ul>
+                                        <li>Empatia</li>
+                                        <li>Honestidade</li>
+                                        <li>Altruísmo</li>
+                                        <li>Senso Ético Elevado</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="esq-td">Interpretação final</td>
+                                <td>Você demonstra Integride mesmo 
+                                    diante de desafios. Suas ações 
+                                    refletem caráter e compaixão.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
                 <img src="/src/res1.gif" alt="Gif de um Bebê anjo"/>
             </section>
     </section>
 
     <footer>
-        <ul>
-            <li><a href="/index.html">Jogo</a></li>
-            <li><a href="/custom.html">Personalize seu personagem</a></li>
-        </ul>
-
-        <p>- Simulação Ética - Jogo interativo sobre ética e escolhas</p>
-        
         <section>
-            <p>Contate nos:</p>
-            <a><img/> E-mail</a>
+            <ul>
+                <li><a href="/index.html">Jogo</a></li>
+                <li><a href="/custom.html">Personalize seu personagem</a></li>
+            </ul>
+
+            <p style="text-align: center; margin-bottom: 60px;">- Simulação Ética -<br>Jogo interativo sobre<br>ética e escolhas</p>
+            
+            
+                <p>Contate nos:<br>
+                <a><img src="/src/Mail.svg" style="width: 24px;"/> E-mail</a>
+            </p>
         </section>
 
-        <p>© 2025 Ethos - todos os direitos reservados</p>
+        <p class="direitosEthos">© 2025 Ethos - todos os direitos reservados</p>
     </footer>
 </body>
 </html>
