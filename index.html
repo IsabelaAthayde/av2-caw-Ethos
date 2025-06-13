@@ -54,9 +54,14 @@
 
         #jogo > img:first-of-type {
             left: 90px;
-
         }
+
         #jogo > img:last-of-type {
+           position: static;
+           margin-top: 15px;
+           width: 35px;
+        }
+        #jogo > img:nth-child(2) {
             right: 90px;
             top:92px;
             width: 4rem;
@@ -175,7 +180,7 @@
             border-radius: 8px;
         }
 
-        
+
 
     </style>
 </head>
@@ -196,18 +201,9 @@
 
     <section class="glitter-container">
         <section id="jogo">
+            <button id="start" style="margin: auto;">Começar o jogo</button>
+            <!-- <p>Fim!</p> -->
 
-            <img src="/src/personagens/look1.png" alt="mulher"/>
-            <img src="/src/personagens/encapuzado.png" alt="Uma pessoa misteriosa"/>
-        
-            <button class="texto-branco">Sim</button>
-            <button class="texto-branco">Nao</button>
-            
-            <section id="texto-jogo">
-                <p>Um homem encapuzado deixa cair um objeto valioso no chão. Pelo seu brilho e detalhes, parece valer uma fortuna, algo que mudaria a vida de qualquer um.</p>
-                <p>Você irá devolver?</p>
-                <img src="/src/icon/Arrow.svg" alt="seta">
-            </section>
            
         </section>
     </section>
@@ -288,5 +284,6 @@
 
         <p>© 2025 Ethos - todos os direitos reservados</p>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>
