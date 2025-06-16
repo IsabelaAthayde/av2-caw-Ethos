@@ -54,7 +54,7 @@
             margin: 30px auto;
             border: 1.4px solid var(--result-text2);
             border-radius: 2px;
-
+             align-content: center;
         }
 
         aside button {
@@ -107,18 +107,23 @@
             flex-direction: row;
         }
 
+        .roupas-page {
+            flex-direction: column;
+            gap: 20px;
+        }
+
         .silhueta {
             margin: 40px;
             border: 2px solid var(--result-text2);
             border-radius: 8px;
+            background-color: transparent;
         }
         P, h2 {
             font-size: 1.4rem;
         }
         h3 {
             padding: 10px 20px;
-            background: url('/src/glitter-border.gif') repeat;
-            background-size: auto;
+            
             border-bottom: 2px solid var(--result-text2);
             border-radius: 8px 8px 0 0;
             text-align: center;
@@ -134,6 +139,35 @@
             width: 60px;
             height: 60px;
         }
+
+        .alinharH {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+
+            justify-content: center;
+            align-items: center;
+            margin: 20px;
+            
+        }
+
+        .tamanho-s1 img {
+            width: 50px;
+            height: auto;
+        }
+
+        .cabeca-s2 img {
+            width: 4rem;
+            height: auto;
+
+        }
+
+        .roupa-s2 img {
+            width: 4rem;
+            height: auto;
+
+        }
+        
         
     </style>
 </head>
@@ -146,7 +180,11 @@
                 <li><a href="/custom.html">Personalize seu personagem</a></li>
             </ul>
             
-            <img src="/src/icon/Vector.svg" alt="audio on icon">
+            <button id="controleAudio" class="botao-audio" aria-label="Tocar ou pausar música de fundo">
+                <img src="/src/icon/audioOff.svg" alt="icone de controle de áudio">
+            </button>
+        
+            <audio id="playerAudio" src="/src/prism.mp3" loop></audio>
             
         </nav>
         <img id="bordado" src="/src/bordado.svg" alt="bordado roxo"/>
@@ -181,25 +219,25 @@
             <h2>Personalize seu personagem</h2>
             <section id="personalizacao">
 
-                <section class="silhueta">
+                <button class="silhueta">
                     <h3 class="text-bgGlitter">Silhueta 1</h3>
                     <section class="silhuetas-img">
-                        <img src="/src/items-s1/body/b1.svg">
-                        <img src="/src/items-s1/body/b2.svg">
-                        <img src="/src/items-s1/body/b3.svg">
-                        <img src="/src/items-s1/body/b4.svg">
+                        <img src="./src/s1-itens/corpo/t1.svg">
+                        <img src="./src/s1-itens/corpo/t2.svg">
+                        <img src="./src/s1-itens/corpo/t3.svg">
+                        <img src="./src/s1-itens/corpo/t4.svg">
                     </section>
-                </section>
+                </button>
 
-                <section class="silhueta">
+                <button class="silhueta">
                     <h3 class="text-bgGlitter">Silhueta 2</h3>
                     <section class="silhuetas-img">
-                        <img src="/src/items-s2/body/b1.svg">
-                        <img src="/src/items-s2/body/b2.svg">
-                        <img src="/src/items-s2/body/b3.svg">
-                        <img src="/src/items-s2/body/b4.svg">
+                        <img src="./src/s2-itens/corpo/t1.svg">
+                        <img src="./src/s2-itens/corpo/t2.svg">
+                        <img src="./src/s2-itens/corpo/t3.svg">
+                        <img src="./src/s2-itens/corpo/t4.svg">
                     </section>
-                </section>
+                </button>
             </section>
         </section>
 
@@ -222,5 +260,7 @@
 
         <p>© 2025 Ethos - todos os direitos reservados</p>
     </footer>
+    <script src="/js/audioFunc.js"></script>
+    <script src="/js/custom-script.js"></script>
 </body>
 </html>

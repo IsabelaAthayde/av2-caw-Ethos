@@ -1,0 +1,9 @@
+<svg width="20" height="27" viewBox="0 0 20 27" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="20" height="27" transform="matrix(-1 0 0 1 20 0)" fill="url(#pattern0_25_248)"/>
+<defs>
+<pattern id="pattern0_25_248" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_25_248" transform="matrix(0.05 0 0 0.037037 -0.15 -0.148147)"/>
+</pattern>
+<image id="image0_25_248" width="23" height="34" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABcAAAAiCAYAAAC0nUK+AAAAAXNSR0IArs4c6QAAAetJREFUSEvdljFLA0EQhed6kYCFpIiEs9PKSvwJphF/gthaKfb2opXY+QsMpIuVdbCKIAgWsTBFsLCxtTh5u3nn3GbnLlcEgttc7nb3mzdvZu+SyAJHskC2/FP4w2Un2z/vJ+F1qynZ68RnrX+HFkdtIQwbr047cnbdl7IrBMSCFOBcoKFaDQPgmQ7GNQii1xduoBiTUKoBMZjORgNpF57NKC+DEkgBUK9/Y96EQ3moWluxt9GSwcfYWdLtvjgw73Vg2jNTUAYgFECMnbVx9LzdDr3/ephwEcmOd1smLBYBAWK+x1px+eDN1VRE3l0Cj2++USqVD7+KFp34Ls3HzdTu3iiVybeHs2Oi8NBXAi4AXhE52PZF1oUGHMrbjZbcPbniJ6ZyHUB3CjKZbnZLWPzeCHeptBs/1XANoPI/cCrSFPl8Hsj90boL4uEih5siU+uiyrEmg4oQgAkECC3RWRJsFdTBka72NCxsWBcGpt+lcFrBTdYJ1UFUPcxWdMpDuM4iprqW8vAVUGUL5+fxPPc9ZgcAYXA+m8dzZp6/Z/TJtMDYVAdemgEmqZhq6sLNACEYFqoMzUMUa4i895k+z0LYSVUn1Oo29wHHsMC0quwQlcLD0xtbDPV1/is61fN+AuvCrWzM53WULxf8F3kpMy/2TYrLAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>

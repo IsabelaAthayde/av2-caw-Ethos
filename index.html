@@ -48,13 +48,12 @@
 
         #jogo > img:first-of-type {
             position: absolute;
-            top:108px;
+            top:120px;
             left: 90px;
             width: 4.4rem;
             z-index: 2;
         }
 
-        
 
         #jogo > img:nth-child(2) {
             position: absolute;
@@ -78,7 +77,7 @@
         {
             position: absolute;
             width: 150px;
-            top: 30%;
+            top: 27%;
             left: 20%;
             margin: 0;
         }
@@ -217,7 +216,12 @@
                 <li><a href="/custom.html">Personalize seu personagem</a></li>
             </ul>
             
-            <img src="/src/icon/Vector.svg" alt="audio on icon">
+            <button id="controleAudio" class="botao-audio" aria-label="Tocar ou pausar música de fundo">
+                <img src="/src/icon/audioOff.svg" alt="icone de controle de áudio">
+            </button>
+        
+            <audio id="playerAudio" src="/src/prism.mp3" loop pause></audio>
+    
             
         </nav>
         <img id="bordado" src="/src/bordado.svg" alt="bordado roxo"/>
@@ -308,6 +312,7 @@
 
         <p>© 2025 Ethos - todos os direitos reservados</p>
     </footer>
-    <script src="script.js"></script>
+    <script src="/js/audioFunc.js"></script>
+    <script src="/js/script.js"></script>
 </body>
 </html>

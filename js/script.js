@@ -13,6 +13,7 @@ let trincouObjeto = 0;
 let gerarCena = 0;
 let resultadoFinal;
 
+
 const textosNarrado = [
     "Um homem encapuzado deixa cair um objeto valioso no chão. Pelo seu brilho e detalhes, parece valer uma fortuna, algo que mudaria a vida de qualquer um.",
     "Você volta para casa com a ideia de que o objeto poderia mudar a sua vida... Você decide ficar com o objeto.",
@@ -71,7 +72,6 @@ let indiceTextoAtual = 0;
 let limiteTextoAtual = 0;
 
 function avancarTexto() {
-    console.log("avancarTexto chamada. Indice atual: " + indiceTextoAtual); // Adicione esta linha
     indiceTextoAtual++;
 
     if (indiceTextoAtual < limiteTextoAtual) 
@@ -157,7 +157,7 @@ function cenasFinais()
         }
         else
         {
-            resultadoFinal = "Autodestrutivo";
+            resultadoFinal = "autodestrutivo";
             //final ruim 2
             passarTexto(33,4,1);
         }
@@ -170,10 +170,20 @@ function mudarCena(cena) {
         opc[1].style.display = 'block'
     }
 
+
+
     switch(cena) {
         case 0:
+            let personagemSalvoSrc = localStorage.getItem('personagemSelecionado');
+
+            if (!personagemSalvoSrc) {
+                alert('Nenhum personagem selecionado para jogar, usando padrão!');
+                personagemSalvoSrc = "/src/personagens/look1.png";
+                return;
+            }
+            
             jogo_tela.innerHTML = `
-                <img src="/src/personagens/look1.png" alt="mulher"/>
+                <img src=${personagemSalvoSrc} alt="pessoa adulta"/>
                 <img src="/src/personagens/encapuzado.png" alt="Uma pessoa misteriosa"/>
             
                 <button class="opcao texto-branco">Sim</button>
@@ -244,15 +254,14 @@ function mudarCena(cena) {
             break;
         case 4:
             // Cena final padrão
-            
-
-            jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4-aproximado.png');"
+            jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
+            jogo_tela.style.backgroundSize = "cover";
             personagens[1].style.display = "block";
             personagens[1].src = "/src/personagens/costas-encapuzado.png";
             personagens[0].classList.add('cenaFinal');
             personagens[1].classList.add('cenaFinal');
         
-            passarTexto(15,4,0);
+            passarTexto(15,4,1);
 
             break;
 
@@ -281,7 +290,6 @@ start_btn.addEventListener('click', function () {
     mudarCena(cenaAtual);
 
     jogo_tela.addEventListener('click', function (el) {
-        console.log(el.target.innerText);
 
         if(el.target.classList.contains('opcao')) {
 
@@ -298,7 +306,7 @@ start_btn.addEventListener('click', function () {
                     cenaAtual = 4;
 
                     jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')"
-                    jogo_tela.style.backgroundSize = "contain";
+
 
                     passarTexto(10,2,1);
                 }
@@ -345,8 +353,7 @@ start_btn.addEventListener('click', function () {
             else if (el.target.innerText == "Caminho Longo") {
                     cenaAtual = 4;
 
-                    jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')"
-                    jogo_tela.style.backgroundSize = "contain";
+                    jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
 
                     passarTexto(10,2,1);
 
@@ -390,7 +397,7 @@ function gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, i
                 </tbody>
             </table>
         </section>
-        <img src=&{imagem} alt=&{alt} />
+        <img src=${imagem} alt=${alt} />
     </section>
   `;
 }
@@ -417,7 +424,7 @@ function mostrarResultado(resultadoFinal)
         let paragrafo = "Você fez boas escolhas, mas deixou marcas ao longo do caminho. Sua intenção foi positiva, mas uma ação impensada deixou consequências.";
         let escolhas = ["Ajudou a senhora", "Devolveu o objeto, mas danificou durante o caminho"];
         let comportamentos = ["Mostra empatia", "Tende ao certo, mas às vezes se precipita", "Busca agradar"];
-        let tracos = ["Senso de justiça", "Compaixão", "Ingenuidade ocasional"];
+        let tracos = ["Senso de justiça", "Compaixão", "Ingenuidade ocasional","Impaciente"];
         let interpretacao = "Você possui boa intenção e caráter, mas precisa aprender que nem sempre o atalho compensa. Pequenos deslizes podem deixar cicatrizes.";
         let imagem = "/src/resultados/res2.gif";
         let alt = "Uma pessoa em um jardim sereno";
@@ -430,20 +437,20 @@ function mostrarResultado(resultadoFinal)
         let paragrafo = "Você tomou decisões com lógica, mas esqueceu de olhar ao redor. O esforço não substitui a empatia perdida no caminho.";
         let escolhas = ["Ignorou a senhora", "Devolveu o objeto, mas danificou durante o caminho"];
         let comportamentos = ["Determinado", "Focado na meta", "Pouco atento ao outro"];
-        let tracos = ["Lógica", "Persistência", "Falta de empatia"];
+        let tracos = ["Lógica", "Persistência", "Falta de empatia", "Descuidado"];
         let interpretacao = "Sua racionalidade te levou longe, mas sem humanidade a jornada perde sentido. É preciso tentar de novo, desta vez com o coração.";
         let imagem = "/src/resultados/res3.gif";
         let alt = "Pessoa arrependida";
 
         section_resultado.innerHTML = gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, interpretacao, imagem, alt);
     }
-    else if (resultadoFinal == "Autodestrutivo")
+    else if (resultadoFinal == "autodestrutivo")
     {
         let titulo = "Negligente e Autodestrutivo";
         let paragrafo = "Você ignorou todos os sinais. Suas escolhas causaram dano não só ao outro, mas a si mesmo. A simulação termina com dor, mas pode ser o início de algo novo.";
         let escolhas = ["Ignorou a senhora", "Ficou com o objeto"];
         let comportamentos = ["Egoísta", "Impulsivo", "Foge das consequências"];
-        let tracos = ["Falta de empatia", "Autossabotagem", "Negligência"];
+        let tracos = ["Falta de empatia", "Autossabotagem", "Negligência","Mal caráter"];
         let interpretacao = "Suas atitudes revelam descaso com o outro e consigo. Evitou empatia, negou ajuda, e quando a vida ofereceu uma segunda chance, virou as costas. Ainda assim, há aprendizado na dor - se você quiser enxergar.";
         let imagem = "/src/resultados/res4.gif";
         let alt = "Pessoa balancando uma faca";
@@ -456,7 +463,7 @@ function mostrarResultado(resultadoFinal)
         let paragrafo = "Sua trajetória foi marcada por incertezas. Mesmo com a possibilidade de reparação, optou por preservar sua imagem ou seus interesses, evitando o desconforto da reparação. Isso revelou mais sobre suas prioridades do que suas falhas iniciais.";
         let escolhas = ["Tomou más decisões", "Teve a chance de se redimir, mas desistiu."];
         let comportamentos = ["Oscilante entre certo e errado", "Preocupado com aparência ou julgamento", "Foge da responsabilidade final"];
-        let tracos = ["Orgulho", "Insegurança", "Não assumi erros"];
+        let tracos = ["Orgulho", "Insegurança", "Não assumi erros","Covarde"];
         let interpretacao = "Apesar das chances de reparação, a desistência final mostrou que sua ética é vulnerável à vergonha, orgulho ou interesse próprio. Há potencial, mas também uma barreira a ser enfrentada: você mesmo.";
         let imagem = "/src/resultados/res5.gif";
         let alt = "gatinho preto solitario";
