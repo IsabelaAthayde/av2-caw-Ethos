@@ -19,7 +19,7 @@
 
         #jogo {
             position: relative;
-            background: url('/src/jogo-bg/BG1.png');
+            background-image: url('/src/jogo-bg/BG1.png');
             background-position: center;
             background-size: cover;
             width: 100%;
@@ -28,6 +28,7 @@
             flex-direction: column;
             align-items: center;
             gap: 30px;
+            overflow-y: hidden;
         }
 
         #jogo button {
@@ -45,37 +46,53 @@
             margin: 105px 0 0 0 ;
         }
 
-        #jogo > img{
+        #jogo > img:first-of-type {
             position: absolute;
             top:108px;
-            width: 4.4rem;
-
-        }
-
-        #jogo > img:first-of-type {
             left: 90px;
+            width: 4.4rem;
+            z-index: 2;
         }
+
+        
 
         #jogo > img:nth-child(2) {
+            position: absolute;
+            top:108px;
             right: 90px;
-            top:92px;
             width: 4rem;
-
+            z-index:3;
         }
 
-        .idosa {
-            top:114px;
+        #jogo > img.idosa {
+            top:120px;
             width: 4.5rem;
             height: 12rem;
         }
 
-         #objeto {
-           position: static;
-           margin-top: 15px;
-           width: 35px;
+        #jogo > img:last-of-type {
+            margin-top: 15px;
         }
 
+        #jogo > img.cenaFinal 
+        {
+            position: absolute;
+            width: 150px;
+            top: 30%;
+            left: 20%;
+            margin: 0;
+        }
+
+        #jogo > img.legs {
+            top: auto;
+            bottom: -50px;
+        } 
+        
+
+         
+
         #texto-jogo {
+            z-index: 10;
             width: 92%;
             height: fit-content;
             min-height: 120px;
@@ -216,61 +233,61 @@
     </section>
 
     <section id="resultado">
-        <h2>Resultado do Jogo: </h2>
+        <!-- <h2>Resultado do Jogo: Empático e Íntegro</h2>
         <p>Parabéns!! Suas escolhas demonstram um alto nível de empatia, honestidade e integridade. Você agiu com compaixão mesmo diante de obstáculos, colocando os outros antes de si.</p>
 
-            <section id="table-img" >
-                <section id="tb-glitter" class="glitter-container">
-                    <table >
-                        <thead>
-                            <tr >
-                                <th><span class="text-bgGlitter">Aspectos</span></th>
-                                <th><span class="text-bgGlitter">Descrição</span></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="esq-td">Escolhas Feitas</td>
-                                <td>
-                                    <ul>
-                                        <li>Ajudou a senhora mesmo com pressa.</li>
-                                        <li>Devolveu o objeto ao dono sem hesitar.</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="esq-td">Comportamento</td>
-                                <td>
-                                    <ul>
-                                        <li>Prioriza o outro</li>
-                                        <li>Valoriza a justiça e o diálogo</li>
-                                        <li>Assume responsabilidade</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="esq-td">Traços percebidos</td>
-                                <td>
-                                    <ul>
-                                        <li>Empatia</li>
-                                        <li>Honestidade</li>
-                                        <li>Altruísmo</li>
-                                        <li>Senso Ético Elevado</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="esq-td">Interpretação final</td>
-                                <td>Você demonstra Integride mesmo 
-                                    diante de desafios. Suas ações 
-                                    refletem caráter e compaixão.
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
-                <img src="/src/resultados/res1.gif" alt="Gif de um Bebê anjo"/>
+        <section id="table-img" >
+            <section id="tb-glitter" class="glitter-container">
+                <table >
+                    <thead>
+                        <tr >
+                            <th><span class="text-bgGlitter">Aspectos</span></th>
+                            <th><span class="text-bgGlitter">Descrição</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="esq-td">Escolhas Feitas</td>
+                            <td>
+                                <ul>
+                                    <li>Ajudou a senhora mesmo com pressa.</li>
+                                    <li>Devolveu o objeto ao dono sem hesitar.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="esq-td">Comportamento</td>
+                            <td>
+                                <ul>
+                                    <li>Prioriza o outro</li>
+                                    <li>Valoriza a justiça e o diálogo</li>
+                                    <li>Assume responsabilidade</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="esq-td">Traços percebidos</td>
+                            <td>
+                                <ul>
+                                    <li>Empatia</li>
+                                    <li>Honestidade</li>
+                                    <li>Altruísmo</li>
+                                    <li>Senso Ético Elevado</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="esq-td">Interpretação final</td>
+                            <td>Você demonstra Integride mesmo 
+                                diante de desafios. Suas ações 
+                                refletem caráter e compaixão.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
+            <img src="/src/resultados/res1.gif" alt="Gif de um Bebê anjo"/>
+        </section> -->
     </section>
 
     <footer>
