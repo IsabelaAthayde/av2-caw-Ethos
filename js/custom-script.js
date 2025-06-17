@@ -9,10 +9,16 @@ let personagemSrcSalvo = "";
 
 function gerarItens(silhueta) {
     return `
+        <section class="look-salvo" ><img style="width:4rem" src="/src/personagens/s2/fnaf.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/s1/mlp.png" alt="pessoa adulta"></section>
+
         <section class="look-salvo"><img src="/src/personagens/${silhueta}/look1.png" alt="pessoa adulta"></section>
         <section class="look-salvo"><img src="/src/personagens/${silhueta}/look2.png" alt="pessoa adulta"></section>
         <section class="look-salvo"><img src="/src/personagens/${silhueta}/look3.png" alt="pessoa adulta"></section>
         <section class="look-salvo"><img src="/src/personagens/${silhueta}/look4.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look5.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look6.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look7.png" alt="pessoa adulta"></section>
     `;
 }
 

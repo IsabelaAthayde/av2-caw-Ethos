@@ -176,9 +176,10 @@ function mudarCena(cena) {
             let personagemSalvoSrc = localStorage.getItem('personagemSelecionado');
 
             if (!personagemSalvoSrc) {
-                alert('Nenhum personagem selecionado para jogar, usando padrão!');
-                personagemSalvoSrc = "/src/personagens/look1.png";
-                return;
+                personagemSalvoSrc = "/src/personagens/s1/look1.png";
+                localStorage.setItem('personagemSelecionado', personagemSalvoSrc);
+                
+                alert('Nenhum personagem selecionado para jogar, usando padrão! \n Para mudar vá em personalize seu personagem');
             }
             
             jogo_tela.innerHTML = `
