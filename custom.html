@@ -72,7 +72,7 @@
 
         #looks {
             width:  100%;
-            max-height: 488px;
+            max-height: 640px;
             overflow-y: scroll;
             padding-bottom: 30px;
         }
@@ -80,20 +80,33 @@
         main > section {
             width: 85%;
             padding: 130px 50px 70px 50px;
+            overflow: hidden;
+
+        }
+
+        h2:last-of-type {
+            margin: 30px 0;
         }
 
         #skins-prontas {
-            display: flex;
-            flex-direction: row;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 178px));
+            justify-content: center;
+            align-items: start;
+            height: fit-content;
             margin-bottom: 30px;
             gap: 20px;
-            overflow-x: scroll;
+
+            max-height: 640px;
+            overflow-y: scroll;
         }
         
         #skins-prontas > section {
+            width: 100%;
+
             min-width: 100px;
             max-width: 199px;
-            margin-left: 0;
+            margin: 0;
             text-align: center;
             align-content: center;
         }
@@ -102,7 +115,7 @@
             height: 199px;
         }
 
-        #personalizacao {
+        #buttons {
             display: flex;
             flex-direction: row;
         }
@@ -113,7 +126,7 @@
         }
 
         .silhueta {
-            margin: 40px;
+            margin: 40px 40px 40px 0;
             border: 2px solid var(--result-text2);
             border-radius: 8px;
             background-color: transparent;
@@ -168,7 +181,64 @@
 
         }
         
-        
+        .delete-button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px; 
+            line-height: 1;
+        }
+
+        @media (max-width: 915px) {
+            #buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+                margin-top: 40px;
+            }
+
+            .silhueta {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 649px) {
+            main > section {
+                padding: 130px 4px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 519px) {
+            main {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            aside {
+                width: 100%;
+                border-bottom: 3px solid var(--result-text2);
+            }
+
+            main > section {
+                padding: 30px;
+            }
+
+            #buttons {
+                overflow-x: scroll;
+            }
+        }
     </style>
 </head>
 <body>
@@ -190,15 +260,14 @@
         <img id="bordado" src="/src/bordado.svg" alt="bordado roxo"/>
     </header>
 
-    <!--barra branca lateral de looks-->
     <main>
         <aside>
             <p>Personagem</p>
             <section></section>
 
             
-                <p>Look salvos</p>
-                <button><img src="/src/icon/plus.svg"></button>
+                <p>Looks Favoritos</p>
+                <button>&plus;</button>
 
             <section id="looks">
                 <section class="look-salvo"></section>
@@ -208,37 +277,39 @@
         </aside>
         
         <section>
-            <h2>Skin Padrão</h2>
-            <section id="skins-prontas">
-                <section class="look-salvo"><img src="/src/personagens/look1.png" alt="pessoa"></section>
-                <section class="look-salvo"><img src="/src/personagens/look2.png" alt="pessoa"></section>
-                <section class="look-salvo"><img src="/src/personagens/look3.png" alt="pessoa"></section>
-                <section class="look-salvo"><img src="/src/personagens/look4.png" alt="pessoa"></section>
-            </section>
-
-            <h2>Personalize seu personagem</h2>
-            <section id="personalizacao">
+            <h2>Selecione para mais opções</h2>
+            <section id="buttons">
 
                 <button class="silhueta">
                     <h3 class="text-bgGlitter">Silhueta 1</h3>
                     <section class="silhuetas-img">
-                        <img src="./src/s1-itens/corpo/t1.svg">
-                        <img src="./src/s1-itens/corpo/t2.svg">
-                        <img src="./src/s1-itens/corpo/t3.svg">
-                        <img src="./src/s1-itens/corpo/t4.svg">
+                        <img src="./src/personagens/s1/corpo/t1.svg">
+                        <img src="./src/personagens/s1/corpo/t2.svg">
+                        <img src="./src/personagens/s1/corpo/t3.svg">
+                        <img src="./src/personagens/s1/corpo/t4.svg">
                     </section>
                 </button>
 
                 <button class="silhueta">
                     <h3 class="text-bgGlitter">Silhueta 2</h3>
                     <section class="silhuetas-img">
-                        <img src="./src/s2-itens/corpo/t1.svg">
-                        <img src="./src/s2-itens/corpo/t2.svg">
-                        <img src="./src/s2-itens/corpo/t3.svg">
-                        <img src="./src/s2-itens/corpo/t4.svg">
+                        <img src="./src/personagens/s2/corpo/t1.svg">
+                        <img src="./src/personagens/s2/corpo/t2.svg">
+                        <img src="./src/personagens/s2/corpo/t3.svg">
+                        <img src="./src/personagens/s2/corpo/t4.svg">
                     </section>
                 </button>
             </section>
+
+            <h2>Skin Padrão</h2>
+            <section id="skins-prontas">
+                <section class="look-salvo"><img src="/src/personagens/s1/look1.png" alt="pessoa"></section>
+                <section class="look-salvo"><img src="/src/personagens/s1/look2.png" alt="pessoa"></section>
+                <section class="look-salvo"><img src="/src/personagens/s2/look3.png" alt="pessoa"></section>
+                <section class="look-salvo"><img src="/src/personagens/s2/look4.png" alt="pessoa"></section>
+            </section>
+
+            
         </section>
 
     </main>
@@ -258,7 +329,7 @@
                 </p>
         </section>
 
-        <p>© 2025 Ethos - todos os direitos reservados</p>
+        <p>© 2025 Ethos - Feito por Isabela de Oliveira Athayde</p>
     </footer>
     <script src="/js/audioFunc.js"></script>
     <script src="/js/custom-script.js"></script>

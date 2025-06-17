@@ -1,76 +1,134 @@
 const personagemDisplay = document.querySelector('aside section:first-of-type');
 const skinsProntasContainer = document.getElementById('skins-prontas');
-
 const silhuetasContainers = document.querySelectorAll('.silhuetas-img');
-const personalizacaoContainer = document.getElementById('personalizacao');
+const buttonsContainer = document.getElementById('buttons');
+const salvarLookBtn = document.querySelector('aside button');
+const looksFavContainer = document.getElementById('looks');
 
-function gerarItens(silhueta) 
-{
+let personagemSrcSalvo = "";
+
+function gerarItens(silhueta) {
     return `
-        <h3>Cabeça</h3>
-        <section class="alinharH ${(silhueta === "s2") ? "cabeca-s2 roupa-s2" : "tamanho-s1"}">
-            
-            <img src="./src/${silhueta}-itens/cabeca/c1-t1.svg" alt="Cabeça 1">
-            <img src="./src/${silhueta}-itens/cabeca/c2-t1.svg" alt="Cabeça 2">
-            <img src="./src/${silhueta}-itens/cabeca/c1-t2.svg" alt="Cabeça 3">
-            <img src="./src/${silhueta}-itens/cabeca/c2-t2.svg" alt="Cabeça 4">
-            <img src="./src/${silhueta}-itens/cabeca/c1-t3.svg" alt="Cabeça 5">
-            <img src="./src/${silhueta}-itens/cabeca/c2-t3.svg" alt="Cabeça 6">
-            <img src="./src/${silhueta}-itens/cabeca/c1-t4.svg" alt="Cabeça 7">
-            <img src="./src/${silhueta}-itens/cabeca/c2-t4.svg" alt="Cabeça 8">
-        </section>
-
-        <h3>Corpo</h3>
-        <section class="alinharH tamanho-s1">
-            <img src="./src/${silhueta}-itens/corpo/t1.svg" alt="Corpo 1">
-            <img src="./src/${silhueta}-itens/corpo/t2.svg" alt="Corpo 2">
-            <img src="./src/${silhueta}-itens/corpo/t3.svg" alt="Corpo 3">
-            <img src="./src/${silhueta}-itens/corpo/t4.svg" alt="Corpo 4">
-        </section>
-    
-        <h3>Roupas</h3>
-        <section class="alinharH  tamanho-s1">
-            <img src="./src/${silhueta}-itens/blusas/b1.png" alt="Roupa 1">
-            <img src="./src/${silhueta}-itens/blusas/b2.png" alt="Roupa 2">
-            <img src="./src/${silhueta}-itens/blusas/b3.png" alt="Roupa 3">
-        </section>
-
-        <section class="alinharH tamanho-s1">    
-            <img src="./src/${silhueta}-itens/calcas/c1.png" alt="Roupa 1">
-            <img src="./src/${silhueta}-itens/calcas/c2.png" alt="Roupa 2">
-            <img src="./src/${silhueta}-itens/calcas/c3.png" alt="Roupa 3">
-        </section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look1.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look2.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look3.png" alt="pessoa adulta"></section>
+        <section class="look-salvo"><img src="/src/personagens/${silhueta}/look4.png" alt="pessoa adulta"></section>
     `;
 }
 
-silhuetasContainers[0].addEventListener('click', function() {
-    silhuetasContainers[0].style.display = "none";
-    silhuetasContainers[1].style.display = "none";
-    personalizacaoContainer.style.flexDirection = "column";
+//Ao escolher outra silhueta o evento nao sai
+function ativarEventoSkin() {
+    skinsProntasContainer.querySelectorAll('img').forEach(function(img) {
+        img.addEventListener('click', function(el) {
+            personagemSrcSalvo = el.target.src;
+            personagemDisplay.innerHTML = `<img src="${el.target.src}" alt="pessoa adulta"/>`;
+            localStorage.setItem('personagemSelecionado', el.target.src);
+        });
+    });
 
-    personalizacaoContainer.innerHTML = gerarItens('s1');
+    looksFavContainer.querySelectorAll('img').forEach(function(img) {
+        img.addEventListener('click', function(el) {
+            personagemSrcSalvo = el.target.src;
+            personagemDisplay.innerHTML = `<img src="${el.target.src}" alt="pessoa adulta"/>`;
+            localStorage.setItem('personagemSelecionado', el.target.src);
+        });
+    });
+}
+
+//Mostra as 2 silhuetas
+skinsProntasContainer.innerHTML = gerarItens('s1');
+ativarEventoSkin();
+
+silhuetasContainers[0].addEventListener('click', function() {
+    skinsProntasContainer.innerHTML = gerarItens('s1');
+    ativarEventoSkin();
 });
 
 
 silhuetasContainers[1].addEventListener('click', function() {
-    silhuetasContainers[0].style.display = "none";
-    silhuetasContainers[1].style.display = "none";
-    personalizacaoContainer.style.flexDirection = "column";
-    personalizacaoContainer.style.flexDirection = "column";
-
-
-    personalizacaoContainer.innerHTML = gerarItens('s2');
+    skinsProntasContainer.innerHTML = gerarItens('s2');
+    ativarEventoSkin();
 });
+
+//Aba de funcionalidade de salvar e carregar os looks
+
+function gerarLookSalvo(src) {
+    return `
+        <section class="look-salvo" style="position: relative;">
+            <img src=${src} alt="Descrição do Look" style="max-width: 100%; max-height: 100%; display: block; margin: 0 auto;">
+            <button class="delete-button" title="${src}">&times;</button>
+        </section>
+    `;
+}
+
+function carregarLooksSalvos() {
+    looksFavContainer.innerHTML = '';
+    const looksSalvos = JSON.parse(localStorage.getItem('looksSalvos')) || [];
+
+    looksSalvos.forEach(function(src) {
+        looksFavContainer.innerHTML += gerarLookSalvo(src);
+    });
+
+    looksFavContainer.querySelectorAll('img').forEach(function(img) {
+        img.addEventListener('click', function(el) {
+            personagemSrcSalvo = el.target.src;
+            personagemDisplay.innerHTML = `<img src="${el.target.src}" alt="pessoa adulta"/>`;
+            localStorage.setItem('personagemSelecionado', el.target.src);
+        });
+    });
+
+    document.querySelectorAll('.delete-button').forEach(function(botao) {
+        botao.addEventListener('click', function () {
+            const srcExcluir = botao.title;
+            excluirLook(srcExcluir);
+        });
+    });
+}
 
 skinsProntasContainer.querySelectorAll('img').forEach(function(img) {
     img.addEventListener('click', function(el) {
-        personagemDisplay.innerHTML = `<img src=${el.target.src} alt="pessoa adulta"/>`;
+        personagemSrcSalvo = el.target.src;
+        personagemDisplay.innerHTML =   `<img src="${el.target.src}" alt="pessoa adulta"/>`;
         localStorage.setItem('personagemSelecionado', el.target.src);
     });
 });
+
+function excluirLook(src) {
+    let looksSalvos = JSON.parse(localStorage.getItem('looksSalvos')) || [];
+
+    for (let i = 0; i < looksSalvos.length; i++) {
+        if (looksSalvos[i] === src) {
+            looksSalvos.splice(i, 1);
+            break;
+        }
+    }
+
+    localStorage.setItem('looksSalvos', JSON.stringify(looksSalvos));
+    carregarLooksSalvos();
+}
+
+salvarLookBtn.addEventListener('click', function () {
+    let looksSalvos = JSON.parse(localStorage.getItem('looksSalvos')) || [];
+    const personagemSalvoSrc = localStorage.getItem('personagemSelecionado');
+
+    if (!personagemSalvoSrc) {
+        alert('Nenhum personagem selecionado para salvar!');
+        return;
+    }
+
+    looksSalvos.push(personagemSalvoSrc);
+
+    localStorage.setItem('looksSalvos', JSON.stringify(looksSalvos));
+    alert('Look salvo!');
+    carregarLooksSalvos();
+});
+
+// Mostrar looks favoritos e personagem atual ao recarregar pagina tambem
 
 const ultimoSelecionado = localStorage.getItem('personagemSelecionado');
 
 if (ultimoSelecionado) {
     personagemDisplay.innerHTML = `<img src=${ultimoSelecionado} alt="pessoa adulta"/>`;
 }
+
+carregarLooksSalvos();

@@ -48,24 +48,24 @@
 
         #jogo > img:first-of-type {
             position: absolute;
-            top:120px;
+            top:33%;
             left: 90px;
-            width: 4.4rem;
+            width: 4.8rem;
             z-index: 2;
         }
 
 
         #jogo > img:nth-child(2) {
             position: absolute;
-            top:108px;
+            top:30%;
             right: 90px;
-            width: 4rem;
+            width: 4.4rem;
             z-index:3;
         }
 
         #jogo > img.idosa {
-            top:120px;
-            width: 4.5rem;
+            top:33%;
+            width: 4.9rem;
             height: 12rem;
         }
 
@@ -87,8 +87,6 @@
             bottom: -50px;
         } 
         
-
-         
 
         #texto-jogo {
             z-index: 10;
@@ -185,15 +183,13 @@
             text-align: center;
         }
 
-        td:not(.esq-td){
-            padding: 5px 0; 
+        td {
             max-height: 90px;
             height: 85px;
-
         }
 
         table ul, table tr:last-child td:last-child {
-            padding: 0 10px;
+            padding: 10px 10px;
             list-style-position: inside;
         }
         
@@ -202,9 +198,220 @@
             border: 6px solid #C06EFF;
             border-radius: 8px;
         }
+      
+        @media (max-width: 900px) {
+            #jogo button {
+                margin: 0;
+                width: 45%;
+                height: 50px;
+                font-size: 20px;
+            }
 
+            #jogo button:first-of-type {
+                margin: 50px 0 0 0;
+            }
 
+            #jogo > img:first-of-type {
+                left: 50px;
+                width: 3.8rem;
+            }
 
+            #jogo > img:nth-child(2) {
+                right: 50px;
+                width: 3.5rem;
+            }
+
+            #jogo > img:last-of-type {
+                margin-top: 61px;
+            }
+
+            #jogo > img.idosa {
+                top: 40%;
+                width: 4rem;
+                height: auto;
+            }
+
+            #jogo > img.cenaFinal {
+                width: 120px;
+                top: 25%;
+                left: 15%;
+            }
+
+            #texto-jogo {
+                width: 90%;
+                min-height: 110px;
+                bottom: 20px;
+            }
+
+            #resultado {
+                width: 100vw;
+            }
+
+            #resultado p, h2 {
+                width: 70vw;
+                margin: 20px auto;
+            }
+
+            #table-img {
+                flex-direction: column;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                margin: 30px 0;
+            }
+
+            #tb-glitter {
+                width: 70%;
+                min-width: 350px;
+                margin: 0 auto;
+            }
+
+            #table-img img {
+                width: 350px;
+                margin: 20px auto;
+            }
+        }
+
+        @media (max-width: 770px) {
+            #tb-glitter {
+                width: 85%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #jogo {
+                height: 100vw;
+                gap: 15px;
+                overflow-y: auto;
+            }
+
+            #jogo button {
+                width: 80%;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            #jogo button:first-of-type {
+                margin: 50px 0 0 0;
+            }
+
+            #jogo > img:first-of-type, #jogo > img:nth-child(2) {
+                margin: 10px auto;
+            }
+
+            #jogo > img:last-of-type {
+                margin: 0;
+                position: absolute;
+                bottom: 30%;
+            }
+
+            #jogo > img.idosa {
+                top: 40%;
+                width: 3.7rem;
+                height: auto;
+            }
+
+            #jogo > img.cenaFinal {
+                width: 100px;
+                margin: 10px auto;
+            }
+
+            #jogo > img.legs {
+                bottom: -14px;
+                top: unset;
+                left: 50px;
+                right: unset;
+            }
+
+            #texto-jogo {
+                width: 95%;
+                min-height: 100px;
+                padding: 0 0.3rem;
+                bottom: 15px;
+            }
+
+            #texto-jogo p {
+                font-size: 0.9rem;
+            }
+
+            #texto-jogo img {
+                float: none;
+                display: block;
+                margin: 10px auto;
+            }
+
+            
+
+            #resultado p, h2 {
+                line-height: 25px;
+                margin: 15px auto;
+            }
+
+            #table-img img {
+                width: 90%;
+                margin: 0 auto;
+            }
+
+            #tb-glitter {
+                max-width: none;
+                min-width: 20vw;
+            }
+
+            th, td {
+                padding: 5px;
+            }
+
+            .esq-td {
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 344px) {
+            #jogo > img:first-of-type,
+            #jogo > img:nth-child(2) {
+                width: 3rem;
+            }
+
+            #jogo > img:first-of-type {
+                left: 15px;
+            }
+
+            #jogo > img:nth-child(2) {
+                right: 15px;
+            }
+
+            #jogo > img:last-of-type {
+                margin: 15px;
+                position: static;
+            }
+
+            #texto-jogo {
+                height: fit-content;
+                min-height: min-content;
+                padding: 2px;
+            }
+
+            #texto-jogo p {
+                font-size: 0.7rem;
+            }
+
+            #texto-jogo img {
+                margin: 0 auto;
+                width: 2rem;
+            }
+            #tb-glitter {
+                max-width: none;
+            }
+
+            .esq-td {
+                padding: 0;
+                overflow-wrap: anywhere;
+            }
+
+            table ul {
+                padding: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -222,7 +429,6 @@
         
             <audio id="playerAudio" src="/src/prism.mp3" loop pause></audio>
     
-            
         </nav>
         <img id="bordado" src="/src/bordado.svg" alt="bordado roxo"/>
     </header>
@@ -230,68 +436,14 @@
     <section class="glitter-container">
         <section id="jogo">
             <button id="start" style="margin: auto;">Começar o jogo</button>
-            <!-- <p>Fim!</p> -->
-
+            
+            <!--conteudo vai ser modificado por js-->
            
         </section>
     </section>
 
     <section id="resultado">
-        <!-- <h2>Resultado do Jogo: Empático e Íntegro</h2>
-        <p>Parabéns!! Suas escolhas demonstram um alto nível de empatia, honestidade e integridade. Você agiu com compaixão mesmo diante de obstáculos, colocando os outros antes de si.</p>
-
-        <section id="table-img" >
-            <section id="tb-glitter" class="glitter-container">
-                <table >
-                    <thead>
-                        <tr >
-                            <th><span class="text-bgGlitter">Aspectos</span></th>
-                            <th><span class="text-bgGlitter">Descrição</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="esq-td">Escolhas Feitas</td>
-                            <td>
-                                <ul>
-                                    <li>Ajudou a senhora mesmo com pressa.</li>
-                                    <li>Devolveu o objeto ao dono sem hesitar.</li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="esq-td">Comportamento</td>
-                            <td>
-                                <ul>
-                                    <li>Prioriza o outro</li>
-                                    <li>Valoriza a justiça e o diálogo</li>
-                                    <li>Assume responsabilidade</li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="esq-td">Traços percebidos</td>
-                            <td>
-                                <ul>
-                                    <li>Empatia</li>
-                                    <li>Honestidade</li>
-                                    <li>Altruísmo</li>
-                                    <li>Senso Ético Elevado</li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="esq-td">Interpretação final</td>
-                            <td>Você demonstra Integride mesmo 
-                                diante de desafios. Suas ações 
-                                refletem caráter e compaixão.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-            <img src="/src/resultados/res1.gif" alt="Gif de um Bebê anjo"/>
-        </section> -->
+        <!--conteudo entrando por js-->
     </section>
 
     <footer>
@@ -303,14 +455,13 @@
 
             <p>- Simulação Ética -<br>Jogo interativo sobre<br>ética e escolhas</p>
             
-            
-                <p>
-                    Contate nos:<br>
-                    <a><img src="/src/icon/Mail.svg" style="width: 24px;"/> E-mail</a>
-                </p>
+            <p>
+                Contate nos:<br>
+                <a><img src="/src/icon/Mail.svg" style="width: 24px;"/> E-mail</a>
+            </p>
         </section>
 
-        <p>© 2025 Ethos - todos os direitos reservados</p>
+        <p>© 2025 Ethos - Feito por Isabela de Oliveira Athayde</p>
     </footer>
     <script src="/js/audioFunc.js"></script>
     <script src="/js/script.js"></script>

@@ -21,13 +21,14 @@
 }
 
 body {
-        background-color: var(--pages-bg);
-        min-height: 100vh;
-    }
+    background-color: var(--pages-bg);
+    min-height: 100vh;
+}
 
 header {
     width: 100%;
 }
+
 header section {
     background-color: var(--header-bg);
     display: flex;
@@ -46,11 +47,7 @@ header button {
 }
 .texto-branco {
     color: white;
-    text-shadow:
-    -1px -1px 0 #AD51F4,
-     1px -1px 0 #AD51F4,
-    -1px  1px 0 #AD51F4,
-     1px  1px 0 #AD51F4;
+    text-shadow: -1px -1px 0 #AD51F4, 1px -1px 0 #AD51F4, -1px  1px 0 #AD51F4, 1px  1px 0 #AD51F4;
 }
 
 h1 {
@@ -60,7 +57,6 @@ h1 {
     font-size: 4.6rem;
     font-family: "Italianno", cursive;
     font-weight: lighter;
-    
 }
 
 
@@ -104,10 +100,10 @@ nav li, footer li {
 .text-bgGlitter {
     background: url('/src/glitter-border.gif') repeat;
     background-size: auto;
-color: #5E1796;
-text-shadow:
--1px -2px 1px #FFFFFF,
-2px 1px 1px #FFFFFF,
+    color: #5E1796;
+    text-shadow:
+    -1px -2px 1px #FFFFFF,
+    2px 1px 1px #FFFFFF,
     0 0 1px #FFFFFF,
     0 0 10px #FFFFFF,
     0 0 10px #FFFFFF,
@@ -116,7 +112,6 @@ text-shadow:
     0 0 10px #FFFFFF,
     0 0 10px #FFFFFF;
     font-size: 1.5rem;
-
 }
 
 .glitter-container {
@@ -154,7 +149,6 @@ footer p, footer a
     width: fit-content;
     color: white;
     width: 262px;
-
 }
 
 footer section {
@@ -175,4 +169,105 @@ footer section p:last-of-type  {
 
 footer > p {
     width: fit-content;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --tamanho-texto: 15px;
+        --tamanho-titulo: 22px;
+    }
+
+    h1 {
+        font-size: 3.8rem;
+        margin: 0 2rem;
+    }
+
+    nav {
+        padding: 0 2rem;
+    }
+
+    nav ul {
+        gap: 1.5rem;
+    }
+
+    .glitter-container {
+        width: 90vw;
+        margin: 40px auto;
+    }
+
+    footer {
+        height: fit-content;
+        padding: 30px;
+    }
+
+    footer section {
+        flex-direction: column;
+    }
+
+    footer p, footer a {
+        width: fit-content;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    footer section p:first-of-type {
+        margin: 5px 0;
+    }
+    
+    footer  p:last-of-type {
+        margin-top: 30px;
+    }
+    footer ul {
+        display: flex;
+        gap: 30px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    :root {
+        --tamanho-texto: 14px;
+        --tamanho-titulo: 20px;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin: 0 1rem;
+    }
+
+    header section {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        max-height: unset;
+    }
+
+    .glitter-container {
+        width: 95vw;
+        height: auto;
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    footer {
+        height: auto;
+        padding: 20px 15px;
+    }
+
+    footer section {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    footer section p:first-of-type,
+    footer section p:last-of-type {
+        margin-bottom: 0;
+        text-align: center;
+    }
+
+    footer p, footer a {
+        width: 90%;
+        text-align: center;
+    }
 }

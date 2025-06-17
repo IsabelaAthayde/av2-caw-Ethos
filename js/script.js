@@ -13,7 +13,6 @@ let trincouObjeto = 0;
 let gerarCena = 0;
 let resultadoFinal;
 
-
 const textosNarrado = [
     "Um homem encapuzado deixa cair um objeto valioso no chão. Pelo seu brilho e detalhes, parece valer uma fortuna, algo que mudaria a vida de qualquer um.",
     "Você volta para casa com a ideia de que o objeto poderia mudar a sua vida... Você decide ficar com o objeto.",
@@ -106,7 +105,7 @@ function avancarTexto() {
     }
 }
 
-function passarTexto(ini, qtd, modo) {
+function gerenciarTextos(ini, qtd, modo) {
     indiceTextoAtual = ini;
     limiteTextoAtual = ini + qtd;
 
@@ -137,13 +136,13 @@ function cenasFinais()
         {
             resultadoFinal = "bemIntencionado";
             //final bom 2
-            passarTexto(21,5,1);
+            gerenciarTextos(21,5,1);
         }
         else
         {
             resultadoFinal = "empatico";
             //final bom 1
-            passarTexto(19,2,1);
+            gerenciarTextos(19,2,1);
 
         }
     }
@@ -153,13 +152,13 @@ function cenasFinais()
         {
             resultadoFinal = "insensivel";
             //final mediano
-            passarTexto(26,7,1);
+            gerenciarTextos(26,7,1);
         }
         else
         {
             resultadoFinal = "autodestrutivo";
             //final ruim 2
-            passarTexto(33,4,1);
+            gerenciarTextos(33,4,1);
         }
     }
 }
@@ -261,7 +260,7 @@ function mudarCena(cena) {
             personagens[0].classList.add('cenaFinal');
             personagens[1].classList.add('cenaFinal');
         
-            passarTexto(15,4,1);
+            gerenciarTextos(15,4,1);
 
             break;
 
@@ -299,7 +298,7 @@ start_btn.addEventListener('click', function () {
                     cenaAtual++;
                     objeto_valioso.style.display = 'none';
 
-                    passarTexto(4, 1, 1);
+                    gerenciarTextos(4, 1, 1);
                 }
                 else
                 {
@@ -308,7 +307,7 @@ start_btn.addEventListener('click', function () {
                     jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')"
 
 
-                    passarTexto(10,2,1);
+                    gerenciarTextos(10,2,1);
                 }
             }
             else if (el.target.innerText == "Não" || el.target.innerText == "Nao")
@@ -323,40 +322,39 @@ start_btn.addEventListener('click', function () {
 
                     jogo_tela.style.backgroundImage = "url('/src/jogo-bg/quarto.jpg')"; 
                     
-                    passarTexto(1,3,1);
+                    gerenciarTextos(1,3,1);
                 }
                 else
                 {
                     jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
                     cenaAtual=5;
                     resultadoFinal = "inconstante";
-                    passarTexto(11,4,1);
+                    gerenciarTextos(11,4,1);
                 }
             }
             else if (el.target.innerText == "Ajudar a idosa") {
                 cenaAtual++;
                 ajudouIdosa = 1;
-                passarTexto(5,2,1);
+                gerenciarTextos(5,2,1);
             }
             else if (el.target.innerText == "Ignorar a idosa") {
                 cenaAtual++;
                 trincouObjeto++;
                 
-                passarTexto(7,1,1);
+                gerenciarTextos(7,1,1);
             }
             else if (el.target.innerText == "Caminho Curto") {
                 cenaAtual++;
                 trincouObjeto++;
 
-                passarTexto(8,2,1);
+                gerenciarTextos(8,2,1);
             }
             else if (el.target.innerText == "Caminho Longo") {
                     cenaAtual = 4;
 
                     jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
 
-                    passarTexto(10,2,1);
-
+                    gerenciarTextos(10,2,1);
             }
         }
     });
