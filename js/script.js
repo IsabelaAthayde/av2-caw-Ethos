@@ -80,7 +80,7 @@ function avancarTexto() {
         if (indiceTextoAtual === 17) {
            
             if (personagens && personagens.length > 1) {
-                personagens[1].src = "/src/personagens/legs-layer.png";
+                personagens[1].src = "../src/personagens/legs-layer.png";
                 personagens[1].classList.add('legs');
                
                 personagens[0].style.display = "block";
@@ -150,15 +150,15 @@ function cenasFinais()
     {
         if(trincouObjeto > 1)
         {
-            resultadoFinal = "insensivel";
-            //final mediano
-            gerenciarTextos(26,7,1);
-        }
-        else
-        {
             resultadoFinal = "autodestrutivo";
             //final ruim 2
             gerenciarTextos(33,4,1);
+        }
+        else
+        {
+            resultadoFinal = "insensivel";
+            //final mediano
+            gerenciarTextos(26,7,1);
         }
     }
 }
@@ -176,7 +176,7 @@ function mudarCena(cena) {
             let personagemSalvoSrc = localStorage.getItem('personagemSelecionado');
 
             if (!personagemSalvoSrc) {
-                personagemSalvoSrc = "/src/personagens/s1/look1.png";
+                personagemSalvoSrc = "../src/personagens/s1/look1.png";
                 localStorage.setItem('personagemSelecionado', personagemSalvoSrc);
                 
                 alert('Nenhum personagem selecionado para jogar, usando padrão! \n Para mudar vá em personalize seu personagem');
@@ -184,16 +184,16 @@ function mudarCena(cena) {
             
             jogo_tela.innerHTML = `
                 <img src=${personagemSalvoSrc} alt="pessoa adulta"/>
-                <img src="/src/personagens/encapuzado.png" alt="Uma pessoa misteriosa"/>
+                <img src="../src/personagens/encapuzado.png" alt="Uma pessoa misteriosa"/>
             
                 <button class="opcao texto-branco">Sim</button>
                 <button class="opcao texto-branco">Não</button>
-                <img src="/src/objeto.svg" alt="objeto valioso"/>
+                <img src="../src/objeto.svg" alt="objeto valioso"/>
                 
                 <section id="texto-jogo">
                     <p>${textosNarrado[0]}</p>
                     <p>${textosPerguntas[0]}</p>
-                    <img src="/src/icon/Arrow.svg" alt="seta">
+                    <img src="../src/icon/Arrow.svg" alt="seta">
                 </section>`;
 
             
@@ -208,12 +208,12 @@ function mudarCena(cena) {
 
             break;
         case 1:
-            jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG1.png')";
+            jogo_tela.style.backgroundImage = "url('../src/jogo-bg/BG1.png')";
 
             personagens[0].style.display = 'block';
             personagens[1].style.display = 'block';
 
-            personagens[1].src = "/src/personagens/idosa.png";
+            personagens[1].src = "../src/personagens/idosa.png";
             personagens[1].classList.add('idosa');
 
 
@@ -228,7 +228,7 @@ function mudarCena(cena) {
             personagens[0].style.display = "none";
             personagens[1].style.display = "none";
 
-            jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG3.png')";
+            jogo_tela.style.backgroundImage = "url('../src/jogo-bg/BG3.png')";
             jogo_tela.style.backgroundPosition =  "center";
             jogo_tela.style.backgroundRepeat =  "no-repeat";
 
@@ -240,7 +240,7 @@ function mudarCena(cena) {
             texto1_jogo.innerText = "À sua frente, o caminho se divide. Um parece mais rápido, uma viela estreita. O outro é mais longo e aberto, com algumas pessoas passando. Ambos os caminhos vão para o mesmo lugar.";
             texto2_jogo.innerText = "Qual caminho você irá seguir?";
 
-            personagens[1].src = "/src/personagens/encapuzado.png";
+            personagens[1].src = "../src/personagens/encapuzado.png";
             personagens[1].classList.remove('idosa');
             break;
         case 3:
@@ -254,10 +254,10 @@ function mudarCena(cena) {
             break;
         case 4:
             // Cena final padrão
-            jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
+            jogo_tela.style.backgroundImage = "url('../src/jogo-bg/BG4.png')";
             jogo_tela.style.backgroundSize = "cover";
             personagens[1].style.display = "block";
-            personagens[1].src = "/src/personagens/costas-encapuzado.png";
+            personagens[1].src = "../src/personagens/costas-encapuzado.png";
             personagens[0].classList.add('cenaFinal');
             personagens[1].classList.add('cenaFinal');
         
@@ -268,7 +268,7 @@ function mudarCena(cena) {
         case 5:
             //cena fim tela preta
             jogo_tela.innerHTML = "<p style='margin: auto; text-align: center; color: white; font-weight: bold; font-size: 56px; background-color: black; border-radius: 8px'>Fim da Simulação!</p>";
-            jogo_tela.style.backgroundImage = "url('/src/jogo-bg/end-glitch.gif')";
+            jogo_tela.style.backgroundImage = "url('../src/jogo-bg/end-glitch.gif')";
             jogo_tela.style.filter = "hue-rotate(290deg)";
 
             localStorage.setItem("resultadoFinal", resultadoFinal);
@@ -305,7 +305,7 @@ start_btn.addEventListener('click', function () {
                 {
                     cenaAtual = 4;
 
-                    jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')"
+                    jogo_tela.style.backgroundImage = "url('../src/jogo-bg/BG4.png')"
 
 
                     gerenciarTextos(10,2,1);
@@ -321,13 +321,13 @@ start_btn.addEventListener('click', function () {
                     personagens[0].style.display = 'none';
                     personagens[1].style.display = 'none';
 
-                    jogo_tela.style.backgroundImage = "url('/src/jogo-bg/quarto.jpg')"; 
+                    jogo_tela.style.backgroundImage = "url('../src/jogo-bg/quarto.jpg')"; 
                     
                     gerenciarTextos(1,3,1);
                 }
                 else
                 {
-                    jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
+                    jogo_tela.style.backgroundImage = "url('../src/jogo-bg/BG4.png')";
                     cenaAtual=5;
                     resultadoFinal = "inconstante";
                     gerenciarTextos(11,4,1);
@@ -353,7 +353,7 @@ start_btn.addEventListener('click', function () {
             else if (el.target.innerText == "Caminho Longo") {
                     cenaAtual = 4;
 
-                    jogo_tela.style.backgroundImage = "url('/src/jogo-bg/BG4.png')";
+                    jogo_tela.style.backgroundImage = "url('../src/jogo-bg/BG4.png')";
 
                     gerenciarTextos(10,2,1);
             }
@@ -412,7 +412,7 @@ function mostrarResultado(resultadoFinal)
         let comportamentos = ["Prioriza o outro", "Valoriza a justiça e o diálogo", "Assume responsabilidade"];
         let tracos = ["Empatia", "Honestidade", "Altruísmo", "Senso Ético Elevado"];
         let interpretacao = "Você demonstra Integride mesmo diante de desafios. Suas ações refletem caráter e compaixão";
-        let imagem = "/src/resultados/res1.gif";
+        let imagem = "../src/resultados/res1.gif";
         let alt = "Um Bebê anjo";
 
         section_resultado.innerHTML = gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, interpretacao, imagem, alt);
@@ -425,7 +425,7 @@ function mostrarResultado(resultadoFinal)
         let comportamentos = ["Mostra empatia", "Tende ao certo, mas às vezes se precipita", "Busca agradar"];
         let tracos = ["Senso de justiça", "Compaixão", "Ingenuidade ocasional","Impaciente"];
         let interpretacao = "Você possui boa intenção e caráter, mas precisa aprender que nem sempre o atalho compensa. Pequenos deslizes podem deixar cicatrizes.";
-        let imagem = "/src/resultados/res2.gif";
+        let imagem = "../src/resultados/res2.gif";
         let alt = "Uma pessoa em um jardim sereno";
 
         section_resultado.innerHTML = gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, interpretacao, imagem, alt);
@@ -438,7 +438,7 @@ function mostrarResultado(resultadoFinal)
         let comportamentos = ["Determinado", "Focado na meta", "Pouco atento ao outro"];
         let tracos = ["Lógica", "Persistência", "Falta de empatia", "Descuidado"];
         let interpretacao = "Sua racionalidade te levou longe, mas sem humanidade a jornada perde sentido. É preciso tentar de novo, desta vez com o coração.";
-        let imagem = "/src/resultados/res3.gif";
+        let imagem = "../src/resultados/res3.gif";
         let alt = "Pessoa arrependida";
 
         section_resultado.innerHTML = gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, interpretacao, imagem, alt);
@@ -451,7 +451,7 @@ function mostrarResultado(resultadoFinal)
         let comportamentos = ["Egoísta", "Impulsivo", "Foge das consequências"];
         let tracos = ["Falta de empatia", "Autossabotagem", "Negligência","Mal caráter"];
         let interpretacao = "Suas atitudes revelam descaso com o outro e consigo. Evitou empatia, negou ajuda, e quando a vida ofereceu uma segunda chance, virou as costas. Ainda assim, há aprendizado na dor - se você quiser enxergar.";
-        let imagem = "/src/resultados/res4.gif";
+        let imagem = "../src/resultados/res4.gif";
         let alt = "Pessoa balancando uma faca";
 
         section_resultado.innerHTML = gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, interpretacao, imagem, alt); 
@@ -464,7 +464,7 @@ function mostrarResultado(resultadoFinal)
         let comportamentos = ["Oscilante entre certo e errado", "Preocupado com aparência ou julgamento", "Foge da responsabilidade final"];
         let tracos = ["Orgulho", "Insegurança", "Não assumi erros","Covarde"];
         let interpretacao = "Apesar das chances de reparação, a desistência final mostrou que sua ética é vulnerável à vergonha, orgulho ou interesse próprio. Há potencial, mas também uma barreira a ser enfrentada: você mesmo.";
-        let imagem = "/src/resultados/res5.gif";
+        let imagem = "../src/resultados/res5.gif";
         let alt = "gatinho preto solitario";
 
         section_resultado.innerHTML = gerarTabelaFinal(titulo, paragrafo, escolhas, comportamentos, tracos, interpretacao, imagem, alt); 
